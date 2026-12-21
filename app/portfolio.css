@@ -1,0 +1,1429 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap");
+
+/* ========================================
+   GLOBAL PORTFOLIO FOUNDATION
+======================================== */
+
+.naw-site {
+  width: 100%;
+  min-height: 100vh;
+  background: #f7fbfe;
+  color: #3449a7;
+  font-family: "Google Sans", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+.naw-site *,
+.naw-site *::before,
+.naw-site *::after {
+  box-sizing: border-box;
+}
+
+.naw-site button {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.opening-section {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ========================================
+   PAGE 1 — SEALED GLASS
+======================================== */
+
+.sealed-hero {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+
+  width: 100%;
+  max-width: 1440px;
+  aspect-ratio: 1.56;
+  border-radius: clamp(24px, 4vw, 65px);
+
+  background:
+    radial-gradient(
+      ellipse at 93% 0%,
+      #bce2b0,
+      transparent 44%
+    ),
+    radial-gradient(
+      ellipse at 40% 0%,
+      #f0ffff,
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 22% 51%,
+      #47b6e5,
+      transparent 48%
+    ),
+    linear-gradient(
+      135deg,
+      #9cd6f2,
+      #75c6e6 55%,
+      #cce8ef
+    );
+
+  box-shadow:
+    0 16px 40px #346c9419,
+    0 2px 6px #346c9412;
+}
+
+/* ========================================
+   BACKGROUND & GRAIN
+======================================== */
+
+.hero-background,
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-grain {
+  opacity: 0.48;
+  mix-blend-mode: soft-light;
+}
+
+/* Outer glass sealing */
+
+.outer-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  border-radius: inherit;
+  pointer-events: none;
+
+  border: 1px solid #ffffffb0;
+
+  background: linear-gradient(
+    119deg,
+    #ffffff16,
+    transparent 24%,
+    transparent 70%,
+    #ffffff19
+  );
+
+  box-shadow:
+    inset 0 0 0 2px #ffffff35,
+    inset 0 5px 8px #ffffff86,
+    inset 4px 0 9px #ffffff40,
+    inset 0 -4px 8px #4894bb28,
+    inset -3px 0 7px #ffffff45;
+}
+
+.outer-glass::before {
+  content: "";
+  position: absolute;
+  inset: 1.5%;
+  border: 1px solid #ffffff60;
+  border-radius: 4.2cqw;
+}
+
+.outer-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 0%,
+      #ffffff99,
+      transparent 27%
+    ),
+    radial-gradient(
+      ellipse at 100% 13%,
+      #ffffff55,
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 83% 100%,
+      #ffffff36,
+      transparent 28%
+    );
+
+  mix-blend-mode: screen;
+}
+
+/* ========================================
+   PORTFOLIO TYPOGRAPHY
+======================================== */
+
+.portfolio-wordmark {
+  position: absolute;
+  left: 4%;
+  top: 9%;
+
+  width: 55%;
+  height: 65%;
+
+  overflow: visible;
+
+  transform:
+    perspective(1000px)
+    rotateX(7deg)
+    skewX(3deg);
+
+  filter:
+    drop-shadow(5px 11px 5px #135b8b75);
+}
+
+/* Only the pie chart is animated */
+
+.animated-pie {
+  stroke-dasharray: 117.81 157.08;
+  transform-origin: 361px 102px;
+  transform: rotate(0deg);
+
+  animation:
+    pie-chart-fill 1.7s
+    cubic-bezier(.2, .7, .3, 1) both;
+}
+
+@keyframes pie-chart-fill {
+  from {
+    stroke-dasharray: 0 157.08;
+  }
+
+  to {
+    stroke-dasharray: 117.81 157.08;
+  }
+}
+
+/* ========================================
+   LANYARD — GRAVITY & PENDULUM
+======================================== */
+
+.lanyard-drop {
+  position: absolute;
+  left: 61%;
+  right: 5%;
+  top: 0;
+  height: 69%;
+
+  animation: lanyard-fall 1.05s both;
+}
+
+.lanyard-rig {
+  position: absolute;
+  inset: 0;
+
+  transform-origin: 50% -6%;
+
+  animation:
+    lanyard-swing 3.8s
+    0.48s both;
+}
+
+@keyframes lanyard-fall {
+  0% {
+    transform: translateY(-100%);
+    animation-timing-function:
+      cubic-bezier(.5, .03, .9, .5);
+  }
+
+  62% {
+    transform: translateY(3%);
+    animation-timing-function: ease-out;
+  }
+
+  80% {
+    transform: translateY(-1%);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes lanyard-swing {
+  0% {
+    transform: rotate(-2deg);
+    animation-timing-function: ease-out;
+  }
+
+  13% {
+    transform: rotate(9deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  31% {
+    transform: rotate(-6deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  50% {
+    transform: rotate(3deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  69% {
+    transform: rotate(-1.5deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  87% {
+    transform: rotate(0.6deg);
+    animation-timing-function: ease-out;
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.lanyard-hardware {
+  position: absolute;
+  left: 50%;
+  top: 0;
+
+  width: 24%;
+  height: 36%;
+
+  transform: translateX(-50%);
+
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+
+  filter:
+    drop-shadow(2px 3px 3px #174a7350);
+}
+
+/* ========================================
+   NAME BADGE — 3D FLIP
+======================================== */
+
+.name-badge {
+  position: absolute;
+  top: 31%;
+  left: 0;
+  right: 0;
+
+  width: 100%;
+  height: 63%;
+
+  background: none;
+  border: 0;
+  padding: 0;
+
+  perspective: 1100px;
+  cursor: pointer;
+}
+
+.badge-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  transform-style: preserve-3d;
+
+  transition:
+    transform 0.85s
+    cubic-bezier(.22, .75, .25, 1.08);
+}
+
+.name-badge.is-flipped .badge-inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) {
+  .name-badge:hover:not(.is-flipped) .badge-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.badge-face {
+  position: absolute;
+  inset: 0;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  border: 2px solid #f6ffffd9;
+  border-radius: 3.8cqw;
+
+  background: linear-gradient(
+    125deg,
+    #ffffffb5,
+    #8fc9ed3b 46%,
+    #effbff9c
+  );
+
+  box-shadow:
+    inset 0 0 0 2px #a1cce480,
+    inset 0 2px 5px white,
+    5px 10px 14px #195b854d;
+
+  overflow: hidden;
+}
+
+.badge-back {
+  transform: rotateY(180deg);
+}
+
+/* Stitched plastic sleeve */
+
+.badge-stitch {
+  position: absolute;
+  inset: 5px;
+
+  border: 1.5px dashed white;
+  border-radius: 3cqw;
+}
+
+/* Metal hook connection */
+
+.badge-slot {
+  position: absolute;
+  top: 3%;
+  left: 43%;
+
+  width: 14%;
+  height: 6%;
+
+  background: #79a7bc88;
+  border: 1px solid white;
+  border-radius: 20px;
+
+  box-shadow:
+    inset 0 2px 3px #45677f;
+}
+
+/* Inner identification card */
+
+.badge-insert {
+  position: absolute;
+  inset: 12% 4% 5%;
+
+  border-radius: 2.6cqw;
+  border: 1px solid white;
+
+  background: linear-gradient(
+    140deg,
+    #fafffff0,
+    #d9edf8e0 68%,
+    #c4e1f5dd
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+.badge-insert::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    125deg,
+    transparent 5%,
+    #ffffff55 13%,
+    transparent 32%,
+    transparent 79%,
+    #ffffff44 89%,
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+.badge-name,
+.badge-statement {
+  font-family: "Bricolage Grotesque", Arial, sans-serif;
+  font-weight: 800;
+  color: #3449a7;
+  text-align: center;
+  letter-spacing: -0.045em;
+}
+
+.badge-name {
+  font-size: 5.9cqw;
+  line-height: 0.95;
+}
+
+.badge-statement {
+  font-size: 3.1cqw;
+  line-height: 1.13;
+  padding: 4%;
+}
+
+/* ========================================
+   APPLICATION DOCK
+======================================== */
+
+.application-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+
+  padding: 1.6cqw 2cqw;
+
+  border: 1px solid #ffffff99;
+  border-radius: 3.3cqw;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff70,
+    #d8efff42
+  );
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    inset 0 2px 3px #ffffff99,
+    0 9px 17px #195c8b30;
+}
+
+.dock-item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.dock-icon {
+  position: relative;
+
+  width: 8.2cqw;
+  aspect-ratio: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #ffffff99;
+  border-radius: 24%;
+
+  padding: 0;
+  color: white;
+  cursor: pointer;
+
+  box-shadow:
+    inset 0 3px 5px #ffffffa0,
+    inset 0 -4px 5px #00000022,
+    0 5px 6px #142a414f;
+
+  transition:
+    transform 0.35s
+      cubic-bezier(.18, 1.6, .4, 1),
+    box-shadow 0.35s;
+}
+
+.dock-icon svg {
+  width: 68%;
+  height: 68%;
+}
+
+/* Consistent glossy application colors */
+
+.icon-linkedin {
+  background: linear-gradient(
+    150deg,
+    #77c7ff,
+    #0874be
+  );
+}
+
+.icon-instagram {
+  background: radial-gradient(
+    circle at 12% 100%,
+    #ffd66c,
+    #f77939 25%,
+    #e845a4 58%,
+    #8860df 90%
+  );
+}
+
+.icon-cv {
+  background: linear-gradient(
+    150deg,
+    #91b5ff,
+    #144ef0
+  );
+}
+
+.icon-personal {
+  background: linear-gradient(
+    150deg,
+    #ffc5f3,
+    #f036d4
+  );
+}
+
+.icon-calendar {
+  background: linear-gradient(
+    150deg,
+    #ffd4cb,
+    #f34c42
+  );
+}
+
+.icon-phone {
+  background: linear-gradient(
+    150deg,
+    #b8f4b0,
+    #24b542
+  );
+}
+
+/* MacOS-inspired hover */
+
+.dock-item:hover .dock-icon,
+.dock-item:focus-within .dock-icon,
+.dock-item.active .dock-icon {
+  transform:
+    translateY(-1.5cqw)
+    scale(1.13);
+
+  box-shadow:
+    inset 0 3px 5px #ffffffa0,
+    0 13px 12px #142a4155;
+}
+
+/* Application names */
+
+.dock-caption {
+  position: absolute;
+
+  bottom: calc(100% + 3.7cqw);
+  left: 50%;
+
+  transform:
+    translate(-50%, 6px)
+    scale(0.9);
+
+  opacity: 0;
+
+  font-family: "Google Sans", Arial, sans-serif;
+  font-size: clamp(10px, 1.6cqw, 18px);
+  font-weight: 600;
+
+  color: white;
+  white-space: nowrap;
+
+  text-shadow:
+    0 2px 4px #245d8a;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.25s,
+    transform 0.3s;
+
+  z-index: 10;
+}
+
+.dock-item:hover .dock-caption,
+.dock-item:focus-within .dock-caption,
+.dock-item.active .dock-caption {
+  opacity: 1;
+
+  transform:
+    translate(-50%, 0)
+    scale(1);
+}
+
+.dock-icon:focus-visible,
+.name-badge:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 5px;
+}
+
+/* ========================================
+   RESPONSIVE — MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .opening-section {
+    padding: 10px;
+    min-height: 100svh;
+  }
+
+  .sealed-hero {
+    aspect-ratio: auto;
+    min-height: 650px;
+    border-radius: 28px;
+  }
+
+  .portfolio-wordmark {
+    left: 4%;
+    top: 3%;
+    width: 92%;
+    height: 42%;
+  }
+
+  .lanyard-drop {
+    left: 23%;
+    right: 23%;
+    top: 43%;
+    height: 38%;
+  }
+
+  .lanyard-hardware {
+    overflow: hidden;
+  }
+
+  .badge-name {
+    font-size: 8cqw;
+  }
+
+  .badge-statement {
+    font-size: 4.7cqw;
+  }
+
+  .badge-face {
+    border-radius: 20px;
+  }
+
+  .badge-insert {
+    border-radius: 13px;
+  }
+
+  .badge-stitch {
+    border-radius: 15px;
+  }
+
+  .application-dock {
+    bottom: 5%;
+    gap: 2cqw;
+    padding: 2.3cqw 3cqw;
+    border-radius: 20px;
+  }
+
+  .dock-icon {
+    width: 11cqw;
+  }
+
+  .dock-caption {
+    font-size: 10px;
+    bottom: calc(100% + 12px);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .naw-site *,
+  .naw-site *::before,
+  .naw-site *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ========================================
+   PAGE 2 — CHEMICAL IMPACT SECTION
+======================================== */
+
+/* Allow sticky scroll animation */
+
+.naw-site {
+  overflow-x: clip;
+}
+
+/* Seamless transition from opening page */
+
+.opening-section {
+  background: linear-gradient(
+    180deg,
+    #f7fbfe 0%,
+    #dceef7 75%,
+    #cbe7f4 100%
+  );
+}
+
+.impact-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+
+  padding-bottom: 55svh;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 8%,
+      #e6f5fc,
+      transparent 45%
+    ),
+
+    radial-gradient(
+      ellipse at 87% 75%,
+      #398fce,
+      transparent 65%
+    ),
+
+    linear-gradient(
+      140deg,
+      #cbe7f4,
+      #84c3e8 55%,
+      #469ed7
+    );
+
+  font-family:
+    "Google Sans",
+    Arial,
+    sans-serif;
+}
+
+/* ========================================
+   GRAIN & HAZE BACKGROUND
+======================================== */
+
+.impact-grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  opacity: 0.8;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.impact-haze {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      #ffffff65,
+      transparent 40%
+    ),
+
+    radial-gradient(
+      ellipse at 90% 100%,
+      #d4f3ff45,
+      transparent 42%
+    );
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========================================
+   STICKY SCROLL STAGE
+======================================== */
+
+.impact-stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+
+  min-height: clamp(
+    460px,
+    70svh,
+    680px
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 65px 25px 45px;
+
+  overflow: visible;
+}
+
+.impact-content {
+  position: relative;
+
+  width: 100%;
+  max-width: 1050px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ========================================
+   CHEMICAL PROGRESS BAR
+======================================== */
+
+.impact-bar-wrap {
+  position: relative;
+
+  width: 52%;
+  max-width: 580px;
+
+  height: clamp(38px, 4.2vw, 55px);
+
+  margin-bottom: clamp(
+    35px,
+    5vw,
+    65px
+  );
+}
+
+.impact-capsule {
+  position: absolute;
+  inset: 0;
+
+  border-radius: 100px;
+  border: 1px solid #ffffffa0;
+
+  background: linear-gradient(
+    180deg,
+    #c6e8f577,
+    #9ac9ebaa
+  );
+
+  box-shadow:
+    inset 0 3px 6px #6a9fc14b,
+    inset 0 -2px 4px #ffffff80,
+    0 5px 12px #538cb626;
+
+  overflow: hidden;
+}
+
+/* ========================================
+   LIQUID GLASS FILL
+======================================== */
+
+.impact-liquid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  border-radius: 100px;
+
+  background: linear-gradient(
+    180deg,
+    #f2ffff 0%,
+    #d9f3ff 35%,
+    #a8dcf9 100%
+  );
+
+  box-shadow:
+    inset 0 4px 6px #ffffffb0,
+    inset 0 -5px 9px #49a6dc4d,
+    4px 0 15px #d8ffff;
+
+  overflow: hidden;
+}
+
+.impact-liquid-shine {
+  position: absolute;
+
+  top: 5px;
+  left: 5%;
+  right: 6%;
+  height: 5px;
+
+  border-radius: 30px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffffcc,
+    transparent
+  );
+}
+
+/* ========================================
+   CHEMICAL REACTION GLOW
+======================================== */
+
+.impact-reaction-glow {
+  position: absolute;
+
+  right: -15px;
+  top: 0;
+  bottom: 0;
+
+  width: 60px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    ellipse,
+    #ffffffee,
+    #c4f8ff55 45%,
+    transparent 75%
+  );
+
+  filter: blur(5px);
+}
+
+.impact-spark {
+  position: absolute;
+
+  top: 5px;
+  bottom: 5px;
+
+  width: 9px;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background: #efffff;
+  filter: blur(7px);
+
+  box-shadow:
+    0 0 18px 5px #deffff,
+    0 0 35px 6px #b0f8ff90;
+
+  pointer-events: none;
+}
+
+/* ========================================
+   CHEMICAL BUBBLES
+======================================== */
+
+.impact-bubble {
+  position: absolute;
+
+  bottom: 3px;
+
+  border-radius: 50%;
+  border: 1px solid #ffffffc0;
+
+  background: radial-gradient(
+    circle at 25% 25%,
+    #ffffffdd,
+    #b1deee44 65%
+  );
+
+  box-shadow:
+    inset 1px 1px 2px white,
+    0 0 3px #d4f9ff;
+
+  animation:
+    impact-bubble-rise 2.8s
+    linear infinite;
+}
+
+.impact-section .bubble-1 {
+  right: 8%;
+  width: 6px;
+  height: 6px;
+  animation-delay: -0.7s;
+}
+
+.impact-section .bubble-2 {
+  right: 4%;
+  width: 9px;
+  height: 9px;
+  animation-delay: -1.5s;
+}
+
+.impact-section .bubble-3 {
+  right: 13%;
+  width: 4px;
+  height: 4px;
+  animation-delay: -2s;
+}
+
+.impact-section .bubble-4 {
+  right: 22%;
+  width: 5px;
+  height: 5px;
+  animation-delay: -0.2s;
+}
+
+.impact-section .bubble-5 {
+  right: 2%;
+  width: 7px;
+  height: 7px;
+  animation-delay: -2.5s;
+}
+
+@keyframes impact-bubble-rise {
+  0% {
+    transform: translate(0, 7px);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translate(3px, -35px);
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   DRY ICE — CHEMICAL VAPOR
+======================================== */
+
+.impact-vapor {
+  position: absolute;
+  z-index: 3;
+
+  bottom: 18px;
+
+  width: 140px;
+  height: 140px;
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.impact-wisp {
+  position: absolute;
+
+  bottom: 0;
+  left: 25%;
+
+  width: 80px;
+  height: 58px;
+
+  border-radius: 48% 52% 70% 30%;
+
+  background: radial-gradient(
+    ellipse at 50% 65%,
+    #ffffffb0,
+    #e2ffff70 35%,
+    transparent 73%
+  );
+
+  filter: blur(8px);
+
+  animation:
+    impact-mist-rise 3.5s
+    linear infinite;
+}
+
+.impact-section .wisp-1 {
+  --drift: -20px;
+  animation-delay: -0.1s;
+}
+
+.impact-section .wisp-2 {
+  --drift: 17px;
+  animation-delay: -0.8s;
+}
+
+.impact-section .wisp-3 {
+  --drift: -7px;
+  animation-delay: -1.5s;
+}
+
+.impact-section .wisp-4 {
+  --drift: 27px;
+  animation-delay: -2.2s;
+}
+
+.impact-section .wisp-5 {
+  --drift: -28px;
+  animation-delay: -2.9s;
+}
+
+@keyframes impact-mist-rise {
+  0% {
+    transform:
+      translate(0, 0)
+      scale(0.45);
+
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.85;
+  }
+
+  55% {
+    transform:
+      translate(var(--drift), -38px)
+      scale(1.25)
+      rotate(30deg);
+
+    opacity: 0.65;
+  }
+
+  100% {
+    transform:
+      translate(var(--drift), -105px)
+      scale(1.8)
+      rotate(70deg);
+
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   IMPACT METRICS
+======================================== */
+
+.impact-metrics {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  align-items: start;
+  text-align: center;
+}
+
+.impact-stat {
+  position: relative;
+  padding: 0 12px;
+
+  color: white;
+
+  text-shadow:
+    0 2px 4px #245e9255;
+}
+
+/* White vertical separator */
+
+.impact-stat:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+
+  top: 2px;
+  right: 0;
+
+  width: 2px;
+  height: clamp(45px, 5vw, 70px);
+
+  background: white;
+
+  box-shadow:
+    0 2px 4px #558fbd50;
+}
+
+.impact-number {
+  font-family:
+    "Google Sans",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(38px, 6.5vw, 85px);
+
+  font-weight: 500;
+  line-height: 1;
+
+  letter-spacing: -0.045em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.impact-label {
+  margin-top: 7px;
+
+  font-size: clamp(12px, 1.6vw, 21px);
+
+  font-weight: 400;
+  line-height: 1.15;
+
+  letter-spacing: -0.025em;
+}
+
+/* ========================================
+   PERSONAL STATEMENT
+======================================== */
+
+.impact-statement {
+  width: 100%;
+  max-width: 980px;
+
+  margin:
+    clamp(30px, 5vw, 65px)
+    auto 0;
+
+  text-align: center;
+  color: white;
+
+  font-family:
+    "Google Sans",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(23px, 3.4vw, 47px);
+
+  font-weight: 400;
+  line-height: 1.15;
+
+  letter-spacing: -0.035em;
+
+  text-shadow:
+    0 2px 5px #275d8d65;
+}
+
+.impact-statement span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+  .impact-section {
+    padding-bottom: 45svh;
+  }
+
+  .impact-stage {
+    min-height: 460px;
+
+    padding:
+      65px 14px 35px;
+  }
+
+  .impact-bar-wrap {
+    width: 72%;
+    height: 34px;
+    margin-bottom: 38px;
+  }
+
+  .impact-stat {
+    padding: 0 3px;
+  }
+
+  .impact-number {
+    font-size: clamp(
+      25px,
+      7.5vw,
+      43px
+    );
+  }
+
+  .impact-label {
+    font-size: clamp(
+      10px,
+      2.6vw,
+      13px
+    );
+  }
+
+  .impact-stat:not(:last-child)::after {
+    height: 44px;
+    width: 1.5px;
+  }
+
+  .impact-statement {
+    font-size: clamp(
+      20px,
+      5.2vw,
+      28px
+    );
+
+    margin-top: 35px;
+  }
+
+  .impact-vapor {
+    width: 100px;
+  }
+
+  .impact-wisp {
+    width: 60px;
+    height: 45px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-section {
+    padding-bottom: 0;
+  }
+
+  .impact-stage {
+    position: relative;
+  }
+
+  .impact-bubble,
+  .impact-wisp {
+    animation: none !important;
+  }
+
+  .impact-vapor {
+    display: none;
+  }
+}
+
+/* ========================================
+   FIX BACKGROUND & SECTION GAP
+======================================== */
+
+main.naw-site {
+  background: linear-gradient(
+    to bottom,
+    #dff3fb 0%,
+    #a8daf2 25%,
+    #65b3de 55%,
+    #65b3de 100%
+  ) !important;
+}
+
+/* Use the same continuous background */
+
+main.naw-site .opening-section,
+main.naw-site .impact-section,
+main.naw-site .impact-stage {
+  background: transparent !important;
+}
+
+/* Remove separate grain layers */
+
+main.naw-site .impact-grain,
+main.naw-site .impact-haze {
+  display: none !important;
+}
+
+/* Remove excessive empty space */
+
+main.naw-site .impact-section {
+  padding-bottom: 20px !important;
+  margin-bottom: 0 !important;
+  min-height: auto !important;
+}
+
+main.naw-site .impact-stage {
+  position: relative !important;
+  height: auto !important;
+  min-height: auto !important;
+  padding: 50px 24px 20px !important;
+}
+
+/* About Me — closer and seamless */
+
+main.naw-site .naw-profile-section {
+  margin-top: 0 !important;
+  padding-top: 40px !important;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 0px,
+    rgba(255, 255, 255, 0.4) 100px,
+    rgba(255, 255, 255, 0.85) 220px,
+    #ffffff 350px
+  ) !important;
+}

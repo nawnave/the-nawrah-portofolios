@@ -1,0 +1,1595 @@
+
+/* ========================================
+   ABOUT ME — MAIN SECTION
+======================================== */
+
+.naw-profile-section {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+
+  padding:
+    clamp(80px, 10vh, 120px)
+    clamp(24px, 6vw, 100px)
+    100px;
+
+  font-family:
+    "Google Sans",
+    Arial,
+    sans-serif;
+
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    #f5faffb0 20%,
+    #f8fcff 45%,
+    #ffffff 100%
+  );
+}
+
+.naw-profile-section *,
+.naw-profile-section *::before,
+.naw-profile-section *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.np-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 42%)
+    minmax(0, 58%);
+
+  align-items: stretch;
+
+  width: 100%;
+  max-width: 1050px;
+
+  margin: 0 auto;
+}
+
+/* ========================================
+   GLASS PHOTO FRAME
+======================================== */
+
+.np-frame {
+  position: relative;
+
+  display: grid;
+
+  grid-template-rows:
+    minmax(270px, 1fr)
+    auto
+    145px;
+
+  gap: 16px;
+
+  min-width: 0;
+  min-height: 490px;
+
+  padding: 16px 12px;
+
+  border: 2px solid #dceaf5;
+
+  border-radius: 32px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f1f7fa
+  );
+
+  box-shadow:
+    inset 0 2px 7px #b1c5d94d,
+    inset 0 -2px 5px white,
+    2px 4px 8px #52739720;
+
+  overflow: visible;
+
+  isolation: isolate;
+}
+
+/* ========================================
+   ORIGINAL PORTRAIT
+======================================== */
+
+.np-photo-area {
+  position: relative;
+
+  min-width: 0;
+  min-height: 270px;
+}
+
+.np-portrait {
+  position: absolute;
+
+  inset: 0 8% 0;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 87%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 87%,
+    transparent 100%
+  );
+}
+
+.np-photo {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.np-photo-fallback {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  color: #8298b0;
+  font-size: 13px;
+}
+
+/* ========================================
+   FLOATING LANGUAGE FLAGS
+======================================== */
+
+.np-language {
+  position: absolute;
+
+  z-index: 4;
+
+  pointer-events: none;
+}
+
+.np-flag-float {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
+  gap: 7px;
+
+  animation:
+    np-air-floating 4.5s
+    ease-in-out infinite;
+
+  will-change: transform;
+}
+
+.np-caption {
+  display: block;
+
+  padding: 5px 9px;
+
+  border: 1px solid #cddae2;
+
+  border-radius: 30px;
+
+  background: linear-gradient(
+    white,
+    #e8edf2
+  );
+
+  box-shadow:
+    inset 0 2px 3px white,
+    inset 0 -2px 3px #b8c5d12b,
+    0 3px 5px #52687e15;
+
+  color: #6a7b88;
+
+  font-size: clamp(
+    9px,
+    0.85vw,
+    12px
+  );
+
+  white-space: nowrap;
+}
+
+/* Flag positions */
+
+.np-english {
+  top: 29%;
+  left: -5%;
+
+  rotate: -6deg;
+}
+
+.np-indonesia {
+  top: 3%;
+  right: -3%;
+
+  rotate: 7deg;
+}
+
+.np-french {
+  top: 57%;
+  right: -7%;
+
+  rotate: 8deg;
+}
+
+/* Floating in the air */
+
+@keyframes np-air-floating {
+
+  0%, 100% {
+    transform:
+      translate(0, 0)
+      rotate(0deg);
+  }
+
+  25% {
+    transform:
+      translate(5px, -10px)
+      rotate(2deg);
+  }
+
+  50% {
+    transform:
+      translate(-3px, -5px)
+      rotate(-2deg);
+  }
+
+  75% {
+    transform:
+      translate(-5px, 5px)
+      rotate(1deg);
+  }
+}
+
+/* ========================================
+   FLAGS — WIND ANIMATION
+======================================== */
+
+.np-flag-sway {
+  animation:
+    np-wind-sway 2.4s
+    ease-in-out infinite;
+
+  transform-origin: left center;
+
+  will-change: transform;
+}
+
+.np-flag {
+  display: block;
+
+  width: clamp(
+    48px,
+    4.8vw,
+    65px
+  );
+
+  height: auto;
+
+  overflow: visible;
+
+  filter:
+    drop-shadow(1px 4px 3px #203e5a35);
+}
+
+@keyframes np-wind-sway {
+
+  0%, 100% {
+    transform:
+      perspective(220px)
+      rotateY(-12deg)
+      skewY(-3deg);
+  }
+
+  50% {
+    transform:
+      perspective(220px)
+      rotateY(13deg)
+      skewY(4deg);
+  }
+}
+
+/* ========================================
+   TYPED NAME
+
+   Independent space above keyboard
+======================================== */
+
+.np-name-line {
+  position: relative;
+
+  z-index: 6;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 40px;
+
+  padding: 0 4%;
+
+  min-width: 0;
+}
+
+.np-name {
+  position: relative;
+
+  display: inline-block;
+
+  max-width: 100%;
+
+  min-height: 30px;
+
+  padding: 6px 8px;
+
+  background: rgba(
+    153,
+    200,
+    250,
+    0.38
+  );
+
+  backdrop-filter: blur(3px);
+
+  -webkit-backdrop-filter: blur(3px);
+
+  border: 1px solid transparent;
+
+  color: #16375e;
+
+  font-size: clamp(
+    14px,
+    1.5vw,
+    20px
+  );
+
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.025em;
+
+  overflow-wrap: anywhere;
+}
+
+.np-name-selected {
+  border-color: #7db7ff80;
+}
+
+/* Blinking cursor */
+
+.np-caret {
+  display: inline-block;
+
+  width: 2px;
+  height: 1em;
+
+  margin-left: 2px;
+
+  background: #4285f4;
+
+  vertical-align: middle;
+
+  animation:
+    np-caret-blink 0.8s
+    step-end infinite;
+}
+
+@keyframes np-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Blue selection handles */
+
+.np-handle {
+  position: absolute;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #4285f4;
+}
+
+.np-handle-start {
+  left: -4px;
+  top: -7px;
+}
+
+.np-handle-end {
+  right: -4px;
+  bottom: -7px;
+}
+
+.np-handle-start::after,
+.np-handle-end::before {
+  content: "";
+
+  position: absolute;
+
+  left: 2.5px;
+
+  width: 1px;
+  height: 13px;
+
+  background: #4285f4;
+}
+
+.np-handle-start::after {
+  top: 5px;
+}
+
+.np-handle-end::before {
+  bottom: 5px;
+}
+
+/* ========================================
+   KEYBOARD — RESERVED SPACE
+
+   Never overlaps the name.
+======================================== */
+
+.np-keyboard-slot {
+  position: relative;
+
+  width: 100%;
+  height: 145px;
+
+  perspective: 800px;
+
+  perspective-origin: 50% 100%;
+
+  pointer-events: none;
+}
+
+.np-keyboard {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  padding: 8px;
+
+  border: 1px solid #c5d0dc;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    #dfe4ea,
+    #bfc7d1
+  );
+
+  box-shadow:
+    0 4px 0 #a4aeba,
+    0 6px 0 #929eae,
+    0 10px 12px #37537330;
+
+  /* Fixed bottom hinge */
+
+  transform-origin: center bottom;
+
+  backface-visibility: visible;
+
+  transform-style: preserve-3d;
+
+  will-change: transform;
+
+  /* No entrance animation or falling */
+
+  opacity: 1;
+
+  animation: none;
+
+  transition: none;
+}
+
+/* Keyboard rows */
+
+.np-keyboard-row {
+  display: flex;
+
+  flex: 1;
+  min-height: 0;
+
+  justify-content: center;
+
+  gap: 4px;
+}
+
+.np-keyboard-row:nth-child(2) {
+  padding: 0 4%;
+}
+
+/* Individual keys */
+
+.np-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+  min-width: 0;
+
+  border: 1px solid #b8c3ce;
+
+  border-radius: 5px;
+
+  background: linear-gradient(
+    white,
+    #eef1f4
+  );
+
+  color: #283746;
+
+  font-size: clamp(
+    10px,
+    1vw,
+    13px
+  );
+
+  line-height: 1;
+
+  box-shadow:
+    0 1.5px 0 #939dab;
+
+  transition:
+    background 0.1s,
+    transform 0.1s;
+}
+
+/* Special keys */
+
+.np-key-special {
+  background: #aab4c2;
+
+  font-size: 10px;
+}
+
+.np-key-space {
+  flex: 5;
+}
+
+.np-key-done {
+  flex: 2;
+
+  color: white;
+
+  background: linear-gradient(
+    #55aaff,
+    #1682ff
+  );
+
+  border-color: #1682ff;
+}
+
+/* Active typing key */
+
+.np-key-active {
+  transform: translateY(2px);
+
+  background: #4285f4;
+
+  color: white;
+
+  box-shadow:
+    0 0 8px #62b7ff;
+}
+
+/* iPhone home indicator */
+
+.np-keyboard-home {
+  flex-shrink: 0;
+
+  width: 30%;
+  height: 3px;
+
+  margin: 2px auto 0;
+
+  border-radius: 10px;
+
+  background: #515c68;
+}
+
+/* ========================================
+   RIGHT SIDE — INFORMATION
+======================================== */
+
+.np-info {
+  position: relative;
+
+  min-width: 0;
+
+  margin-left: 32px;
+
+  padding: 0 0 0 25px;
+
+  display: flex;
+
+  flex-direction: column;
+  justify-content: flex-start;
+
+  color: #667784;
+}
+
+/* Vertical line */
+
+.np-line {
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 3px;
+
+  border-radius: 5px;
+
+  background: linear-gradient(
+    #58dfe7,
+    #64b5fd 45%,
+    #3658ef
+  );
+
+  transform-origin: top;
+}
+
+/* Glowing points */
+
+.np-point {
+  position: absolute;
+
+  top: 7px;
+  left: -30px;
+
+  width: 13px;
+  height: 13px;
+
+  border-radius: 50%;
+
+  background: #c5f6ef;
+
+  box-shadow:
+    0 0 12px 5px #83e4e999;
+}
+
+/* ========================================
+   ABOUT ME TITLE — GOOGLE SANS
+======================================== */
+
+.np-title {
+  margin: 0 0 23px;
+
+  color: #344fa7;
+
+  font-size: clamp(
+    34px,
+    4.3vw,
+    56px
+  );
+
+  font-weight: 700;
+
+  letter-spacing: -0.045em;
+
+  line-height: 1.05;
+}
+
+/* ========================================
+   EDUCATION
+======================================== */
+
+.np-education {
+  position: relative;
+}
+
+.np-education h3 {
+  margin: 0 0 6px;
+
+  font-size: clamp(
+    19px,
+    2vw,
+    26px
+  );
+
+  font-weight: 600;
+
+  line-height: 1.25;
+
+  color: #3e659c;
+}
+
+.np-education p {
+  margin: 2px 0;
+
+  font-size: clamp(
+    14px,
+    1.4vw,
+    18px
+  );
+
+  line-height: 1.4;
+
+  color: #667784;
+}
+
+/* GPA with bordered capsule */
+
+.np-education .np-gpa {
+  display: inline-flex;
+
+  align-items: center;
+
+  width: fit-content;
+
+  margin-top: 12px;
+
+  padding: 6px 13px;
+
+  border: 1px solid #bcd4fa;
+
+  border-radius: 100px;
+
+  background: rgba(
+    222,
+    237,
+    255,
+    0.65
+  );
+
+  color: #365ac1;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+/* ========================================
+   PROFESSIONAL SUMMARY
+======================================== */
+
+.np-description {
+  position: relative;
+
+  margin-top: 28px;
+}
+
+.np-description p {
+  margin: 0;
+
+  font-size: clamp(
+    15px,
+    1.4vw,
+    18px
+  );
+
+  font-weight: 400;
+
+  line-height: 1.55;
+
+  letter-spacing: -0.015em;
+
+  color: #667784;
+
+  text-align: left;
+}
+
+/* Two separate paragraphs */
+
+.np-description p + p {
+  margin-top: 20px;
+}
+
+.np-description strong {
+  color: #365ac1;
+
+  font-weight: 600;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 760px) {
+
+  .naw-profile-section {
+    padding: 70px 24px 80px;
+  }
+
+  .np-layout {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+  }
+
+  .np-frame {
+    width: 94%;
+    max-width: 400px;
+
+    min-height: 450px;
+
+    margin: 0 auto;
+
+    grid-template-rows:
+      minmax(240px, 1fr)
+      auto
+      125px;
+
+    gap: 14px;
+
+    border-radius: 28px;
+  }
+
+  .np-photo-area {
+    min-height: 240px;
+  }
+
+  .np-name {
+    font-size: clamp(
+      13px,
+      3.7vw,
+      19px
+    );
+  }
+
+  .np-keyboard-slot {
+    height: 125px;
+  }
+
+  .np-key {
+    font-size: 10px;
+  }
+
+  .np-flag {
+    width: 48px;
+  }
+
+  .np-info {
+    margin-left: 0;
+
+    padding-left: 22px;
+  }
+
+  .np-title {
+    font-size: 38px;
+  }
+
+  .np-education h3 {
+    font-size: 22px;
+  }
+
+  .np-description p {
+    font-size: 16px;
+  }
+
+  .np-point {
+    left: -27px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .np-flag-float,
+  .np-flag-sway,
+  .np-caret {
+    animation: none !important;
+  }
+
+  .np-flag-art {
+    filter: none !important;
+  }
+
+  .np-flag-shine {
+    display: none;
+  }
+
+  .np-key {
+    transition: none;
+  }
+}
+
+/* ========================================
+   ABOUT ME — FINAL REFINEMENT
+======================================== */
+
+/* Seamless blue-to-white background */
+
+.naw-profile-section {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(232, 246, 255, 0.35) 12%,
+    rgba(241, 249, 255, 0.75) 30%,
+    #f8fbff 65%,
+    #ffffff 100%
+  );
+}
+
+/* Floating flags only */
+
+.np-flag-float {
+  animation:
+    np-air-floating 5s
+    ease-in-out infinite;
+}
+
+/* No fabric waving animation */
+
+.np-flag-sway {
+  animation: none !important;
+  transform: none !important;
+}
+
+.np-flag {
+  display: block;
+
+  width: clamp(54px, 5vw, 72px);
+
+  height: auto;
+  overflow: visible;
+
+  animation: none !important;
+
+  filter:
+    drop-shadow(
+      1px 5px 4px
+      rgba(32, 62, 90, 0.22)
+    );
+}
+
+/* Gentle continuous floating */
+
+@keyframes np-air-floating {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(3px, -8px);
+  }
+
+  50% {
+    transform: translate(-2px, -3px);
+  }
+
+  75% {
+    transform: translate(-4px, 5px);
+  }
+}
+
+/* Keyboard remains visible */
+
+.np-keyboard-slot {
+  perspective: 900px;
+  perspective-origin: 50% 100%;
+}
+
+.np-keyboard {
+  transform-origin: center bottom;
+
+  opacity: 1;
+  visibility: visible;
+
+  backface-visibility: visible;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .np-flag-float {
+    animation: none !important;
+  }
+}
+
+/* ========================================
+   COASTAL BACKGROUND TRANSITION
+======================================== */
+
+.naw-site {
+  background: linear-gradient(
+    to bottom,
+    #b9e0f3 0%,
+    #82c7e7 25%,
+    #65b3de 60%,
+    #65b3de 100%
+  ) !important;
+}
+
+/* Soft transition from ocean blue to white */
+
+.naw-site .naw-profile-section {
+  background: linear-gradient(
+    to bottom,
+    transparent 0px,
+    rgba(172, 222, 236, 0.25) 60px,
+    rgba(193, 231, 241, 0.55) 130px,
+    rgba(225, 244, 249, 0.85) 230px,
+    #f4fafd 330px,
+    #ffffff 480px
+  ) !important;
+}
+/* ========================================
+   ABOUT SECTION — MERGE WITH PREVIOUS PAGE
+======================================== */
+
+.naw-profile-section {
+  background: transparent !important;
+  margin-top: 0 !important;
+  padding-top: 2.5rem !important;
+  padding-bottom: 5rem !important;
+  min-height: auto !important;
+  position: relative;
+  z-index: 2;
+}
+
+/* ========================================
+   SIMPLE FLOATING FLAGS
+======================================== */
+
+.np-flag {
+  display: block;
+
+  width: clamp(54px, 5.2vw, 76px);
+  height: auto;
+
+  aspect-ratio: 76 / 48;
+
+  /* Plain white border */
+
+  border: 3px solid #ffffff;
+  border-radius: 5px;
+
+  overflow: hidden;
+
+  background: white;
+
+  /* Visible dimensional shadow */
+
+  box-shadow:
+    3px 7px 9px rgba(37, 62, 87, 0.35),
+    0 2px 3px rgba(37, 62, 87, 0.15);
+
+  filter: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Caption above the flag */
+
+.np-flag-float {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 10px;
+
+  animation:
+    np-air-floating 5s
+    ease-in-out infinite;
+}
+
+/* No fabric deformation */
+
+.np-flag-sway {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Continuous floating */
+
+@keyframes np-air-floating {
+
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(3px, -8px);
+  }
+
+  50% {
+    transform: translate(0, -4px);
+  }
+
+  75% {
+    transform: translate(-3px, 3px);
+  }
+}
+
+/* Flag positions */
+
+.np-english {
+  top: 29%;
+  left: -5%;
+  rotate: -6deg;
+}
+
+.np-indonesia {
+  top: 3%;
+  right: -3%;
+  rotate: 4deg;
+}
+
+.np-french {
+  top: 57%;
+  right: -7%;
+  rotate: 6deg;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .np-flag {
+    width: 54px;
+    border-width: 2px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .np-flag-float {
+    animation: none !important;
+  }
+}
+
+/* FINAL FLAG REFINEMENT */
+
+.np-flag {
+  border: 3px solid white !important;
+
+  /* Perfectly straight corners */
+  border-radius: 0 !important;
+
+  /* Visible shadow */
+  box-shadow:
+    3px 6px 8px rgba(37, 62, 87, 0.38);
+}
+
+/* Flag above, caption below */
+
+.np-flag-float {
+  flex-direction: column-reverse !important;
+
+  align-items: center;
+
+  gap: 4px !important;
+}
+
+/* Compact language caption */
+
+.np-caption {
+  margin: 0 !important;
+
+  padding: 4px 7px;
+
+  font-weight: 400;
+
+  line-height: 1.2;
+}
+
+.np-flag-sway {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ========================================
+   ABOUT ME — SHADOW & TEXT REFINEMENT
+======================================== */
+
+/* 1. Shadow pada caption bahasa */
+
+.np-caption {
+  box-shadow:
+    3px 5px 8px rgba(37, 62, 87, 0.28),
+    0 2px 3px rgba(37, 62, 87, 0.12);
+
+  position: relative;
+}
+
+/* 2. Shadow pada nama */
+
+.np-name {
+  box-shadow:
+    3px 5px 10px rgba(37, 62, 87, 0.25),
+    0 2px 4px rgba(37, 62, 87, 0.12);
+
+  background: rgba(153, 200, 250, 0.38);
+}
+
+/* 3. Paragraf rata kanan-kiri */
+
+.np-description p {
+  text-align: justify !important;
+
+  text-justify: inter-word;
+
+  text-align-last: left;
+}
+
+/* Maintain paragraph spacing */
+
+.np-description p + p {
+  margin-top: 20px;
+}
+
+/* FLAG — WIDTH & SHADOW REFINEMENT */
+
+.np-flag-float {
+  display: grid !important;
+
+  grid-template-columns: max-content;
+
+  justify-items: stretch;
+
+  gap: 4px !important;
+}
+
+/* Flag follows caption width */
+
+.np-flag-sway {
+  grid-row: 1;
+  grid-column: 1;
+
+  width: 0;
+  min-width: 100%;
+}
+
+.np-flag {
+  width: 100% !important;
+
+  height: auto;
+
+  border: 3px solid white !important;
+
+  border-radius: 0 !important;
+
+  /* Shadow closer to the flag */
+
+  box-shadow:
+    1px 2px 5px rgba(37, 62, 87, 0.35);
+
+  filter: none !important;
+}
+
+/* Caption directly below the flag */
+
+.np-caption {
+  grid-row: 2;
+  grid-column: 1;
+
+  text-align: center;
+
+  white-space: nowrap;
+}
+
+/* NAME — TRANSPARENT SELECTION */
+
+.np-name {
+  background: rgba(153, 200, 250, 0.30) !important;
+
+  border: 1px solid #91bfff;
+
+  box-shadow:
+    3px 5px 10px rgba(37, 62, 87, 0.25);
+
+  min-width: 16px;
+}
+
+/* Selection handles always visible */
+
+.np-handle {
+  display: block;
+  opacity: 1;
+}
+
+/* ========================================
+   BLUE GLASS FRAME — PHOTO & KEYBOARD
+======================================== */
+
+.np-frame {
+  --glass-border: linear-gradient(
+    135deg,
+    #b5f2ff 0%,
+    #52c5fa 25%,
+    #d1f4ff 45%,
+    #489bfa 65%,
+    #245fe5 100%
+  );
+}
+
+/* Keep both frames aligned */
+
+.np-photo-area,
+.np-keyboard-slot {
+  width: 100%;
+  box-sizing: border-box;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* PHOTO — GLASS FRAME */
+
+.np-photo-area {
+  position: relative;
+
+  border-radius: 24px;
+
+  overflow: visible;
+
+  box-shadow:
+    0 0 12px rgba(66, 169, 255, 0.22),
+    inset 0 0 10px rgba(66, 169, 255, 0.12);
+}
+
+.np-photo-area::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: 3;
+
+  padding: 3px;
+
+  border-radius: inherit;
+
+  background: var(--glass-border);
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+/* KEYBOARD — GLASS FRAME */
+
+.np-keyboard {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  border: 3px solid transparent;
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #f0f5fa,
+      #dfe7ef 35%,
+      #bfcbd9
+    ) padding-box,
+
+    var(--glass-border) border-box;
+
+  box-shadow:
+    inset 0 2px 5px rgba(255,255,255,0.95),
+    inset 0 -3px 6px rgba(80,125,170,0.15),
+    0 4px 0 #a4b4c6,
+    0 6px 12px rgba(66,169,255,0.28);
+
+  transform-origin: center bottom;
+}
+
+/* INDONESIAN FLAG — HIGHER POSITION */
+
+.np-indonesia {
+  top: -30px !important;
+}
+
+.np-language {
+  z-index: 5;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+
+  .np-photo-area,
+  .np-keyboard {
+    border-radius: 20px;
+  }
+
+  .np-indonesia {
+    top: -24px !important;
+  }
+}
+
+/* TRANSPARENT PORTRAIT */
+
+.np-portrait {
+  inset: 4px;
+
+  border-radius: 20px;
+
+  background: transparent;
+
+  mix-blend-mode: normal !important;
+
+  overflow: hidden;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 96%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 96%,
+    transparent 100%
+  );
+}
+
+.np-photo {
+  object-fit: contain;
+
+  object-position: center bottom;
+}
+
+/* ========================================
+   COMPACT ABOUT ME LAYOUT
+======================================== */
+
+.np-frame {
+  --keyboard-height: 145px;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  /* Only two rows: photo and keyboard */
+
+  grid-template-rows:
+    minmax(270px, 1fr)
+    var(--keyboard-height);
+
+  row-gap: 18px;
+
+  min-height: auto;
+}
+
+/* Photo occupies the first row */
+
+.np-photo-area {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* ========================================
+   NAME OVERLAPPING THE PHOTO FRAME
+======================================== */
+
+.np-name-line {
+  grid-column: 1;
+  grid-row: 1;
+
+  position: relative;
+
+  align-self: end;
+  justify-self: stretch;
+
+  z-index: 6;
+
+  margin: 0 !important;
+  padding: 0 4%;
+
+  min-height: 0;
+
+  /* Slightly overlaps the bottom frame */
+
+  transform: translateY(6px);
+}
+
+.np-name {
+  background: rgba(
+    153, 200, 250, 0.30
+  ) !important;
+
+  backdrop-filter: blur(5px);
+
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* Keyboard directly below the photo */
+
+.np-keyboard-slot {
+  grid-column: 1;
+  grid-row: 2;
+
+  height: var(--keyboard-height);
+
+  margin: 0 !important;
+}
+
+/* ========================================
+   SUBTLE GLOSSY FLAGS
+======================================== */
+
+.np-flag-sway {
+  position: relative;
+}
+
+/* Subtle light reflection */
+
+.np-flag-sway::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 3px;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.12) 20%,
+    transparent 48%,
+    transparent 75%,
+    rgba(20, 45, 80, 0.05) 100%
+  );
+}
+
+/* Maintain white square borders */
+
+.np-flag {
+  border-radius: 0 !important;
+
+  box-shadow:
+    1px 2px 5px rgba(37, 62, 87, 0.35);
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 760px) {
+
+  .np-frame {
+    --keyboard-height: 125px;
+
+    grid-template-rows:
+      minmax(240px, 1fr)
+      var(--keyboard-height);
+
+    row-gap: 16px;
+  }
+
+  .np-name-line {
+    transform: translateY(5px);
+  }
+}
+.np-name {
+  color: #ffffff !important;
+  text-shadow: 0 2px 4px rgba(95, 94, 94, 0.616);
+}

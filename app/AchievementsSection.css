@@ -1,0 +1,1035 @@
+
+/* ========================================
+   ACHIEVEMENTS SECTION
+======================================== */
+
+.na-section {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  padding: 45px 24px 65px;
+
+  box-sizing: border-box;
+
+  font-family:
+    "Google Sans", Arial, sans-serif;
+
+  background: linear-gradient(
+    to bottom,
+    #deeff8 0%,
+    #d5e8f5 45%,
+    #c6e0f2 100%
+  );
+}
+
+.na-section * {
+  box-sizing: border-box;
+}
+
+.na-section button {
+  font-family: inherit;
+}
+
+/* ========================================
+   MAIN HEADING
+======================================== */
+
+.na-heading {
+  margin: 0 0 30px;
+
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.2;
+
+  letter-spacing: -0.045em;
+  text-align: center;
+
+  color: #344fa7;
+}
+
+/* ========================================
+   SOFT 3D CONTAINER
+======================================== */
+
+.na-shell {
+  width: 100%;
+  max-width: 690px;
+
+  padding: 10px;
+
+  border: 1px solid #ffffff;
+
+  border-radius: 34px;
+
+  background: linear-gradient(
+    145deg,
+    #fdfdff,
+    #e9edf5
+  );
+
+  box-shadow:
+    0 3px 0 #bacddd,
+    0 13px 24px #42658d20,
+    inset 0 1px 2px #ffffff;
+}
+
+.na-panel {
+  width: 100%;
+
+  padding: 30px 34px 34px;
+
+  border: 1px solid #ffffff;
+  border-radius: 25px;
+
+  background: #fdfefe;
+
+  color: #345274;
+}
+
+/* ========================================
+   INTRODUCTION
+======================================== */
+
+.na-intro {
+  text-align: center;
+}
+
+.na-eyebrow {
+  margin: 0 0 4px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #a0abb9;
+}
+
+.na-subheading {
+  margin: 0 0 20px;
+
+  font-size: 26px;
+  font-weight: 700;
+
+  letter-spacing: -0.035em;
+
+  color: #344661;
+}
+
+/* ========================================
+   ROLLING COUNTER
+======================================== */
+
+.na-counter {
+  position: relative;
+
+  display: flex;
+
+  width: 100%;
+  max-width: 260px;
+
+  height: 85px;
+
+  margin: 0 auto 28px;
+
+  padding: 0 8px;
+
+  overflow: hidden;
+
+  border-radius: 19px;
+
+  background: linear-gradient(
+    180deg,
+    #182337 0%,
+    #31435d 45%,
+    #18273e 100%
+  );
+
+  box-shadow:
+    inset 0 4px 9px #11182999,
+    inset 0 -4px 10px #11182980,
+    0 3px 4px #263e6320;
+}
+
+.na-counter::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    #111c3040,
+    transparent 30%,
+    transparent 70%,
+    #111c3050
+  );
+}
+
+.na-digit {
+  position: relative;
+
+  flex: 1;
+
+  height: 100%;
+
+  overflow: hidden;
+
+  border-right: 1px solid #ffffff10;
+
+  font-size: 65px;
+  font-weight: 600;
+  line-height: 85px;
+
+  text-align: center;
+
+  font-variant-numeric: tabular-nums;
+
+  color: #f9fbff;
+}
+
+.na-digit:last-child {
+  border-right: 0;
+}
+
+.na-digit-motion {
+  position: relative;
+
+  height: 100%;
+}
+
+.na-digit-static,
+.na-digit-old,
+.na-digit-new {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.na-digit-old,
+.na-digit-new {
+  position: absolute;
+  inset: 0;
+
+  will-change: transform;
+}
+
+/* Forward animation */
+
+.na-counter-forward .na-digit-old {
+  animation:
+    na-roll-out-up 0.5s
+    cubic-bezier(.3, .1, .2, 1)
+    both;
+}
+
+.na-counter-forward .na-digit-new {
+  animation:
+    na-roll-in-up 0.5s
+    cubic-bezier(.3, .1, .2, 1)
+    both;
+}
+
+/* Backward animation */
+
+.na-counter-backward .na-digit-old {
+  animation:
+    na-roll-out-down 0.5s
+    cubic-bezier(.3, .1, .2, 1)
+    both;
+}
+
+.na-counter-backward .na-digit-new {
+  animation:
+    na-roll-in-down 0.5s
+    cubic-bezier(.3, .1, .2, 1)
+    both;
+}
+
+@keyframes na-roll-out-up {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-110%);
+    visibility: hidden;
+  }
+}
+
+@keyframes na-roll-in-up {
+  from {
+    transform: translateY(110%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes na-roll-out-down {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(110%);
+    visibility: hidden;
+  }
+}
+
+@keyframes na-roll-in-down {
+  from {
+    transform: translateY(-110%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   YEAR BUTTONS
+======================================== */
+
+.na-years {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin: 0 auto 34px;
+
+  max-width: 430px;
+}
+
+.na-year {
+  position: relative;
+
+  min-width: 0;
+
+  padding: 11px 8px;
+
+  border: 1px solid #e4f5ff;
+  border-radius: 30px;
+
+  background: linear-gradient(
+    180deg,
+    #20a4ef 0%,
+    #6ac6f8 45%,
+    #c8e9fb 100%
+  );
+
+  color: #ffffff;
+
+  font-size: 21px;
+  font-weight: 500;
+
+  text-shadow:
+    0 1px 2px #386b9b80;
+
+  box-shadow:
+    0 3px 0 #b0cfe7,
+    0 5px 7px #577ea514,
+    inset 0 1px 0 #ffffff90;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.na-year:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 5px 0 #b0cfe7,
+    0 8px 10px #577ea520,
+    inset 0 1px 0 #ffffff90;
+}
+
+.na-year.na-year-active {
+  border-color: #83c9fc;
+
+  background: linear-gradient(
+    155deg,
+    #76c6f9 0%,
+    #3099ef 54%,
+    #248be3 100%
+  );
+
+  box-shadow:
+    0 3px 0 #277dc5,
+    0 6px 10px #488ed22c,
+    inset 0 1px 1px #ffffff70;
+}
+
+.na-year:active {
+  transform: translateY(2px);
+
+  box-shadow:
+    0 1px 0 #88b1d0;
+}
+
+/* ========================================
+   TIMELINE
+======================================== */
+
+.na-collection {
+  min-height: 100px;
+
+  animation:
+    na-collection-enter 0.4s ease both;
+}
+
+@keyframes na-collection-enter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.na-timeline {
+  position: relative;
+
+  display: grid;
+
+  gap: 17px;
+
+  padding-left: 30px;
+}
+
+/* ========================================
+   INACTIVE ACHIEVEMENT BUBBLE
+======================================== */
+
+.na-entry {
+  position: relative;
+
+  border: 1px solid #f3f5fb;
+  border-radius: 17px;
+
+  background: linear-gradient(
+    145deg,
+    #f7f8fc,
+    #edf1f8
+  );
+
+  color: #69788c;
+
+  box-shadow:
+    0 3px 0 #d7dfeb,
+    0 5px 9px #3c628b0d,
+    inset 0 1px 1px #ffffff;
+
+  transition:
+    background 0.35s ease,
+    color 0.3s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* ========================================
+   EMBOSSED TIMELINE DOTS
+======================================== */
+
+.na-entry::before {
+  content: "";
+
+  position: absolute;
+
+  left: -26px;
+  top: 19px;
+
+  width: 12px;
+  height: 12px;
+
+  border: 2px solid #8cbbe0;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    140deg,
+    #ffffff,
+    #e3eff9
+  );
+
+  box-shadow:
+    0 0 0 4px #fdfefe,
+    1px 2px 2px 4px #7ca5c628;
+
+  z-index: 2;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Connecting timeline lines */
+
+.na-entry:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+
+  left: -21.5px;
+  top: 25px;
+
+  width: 3px;
+
+  height: calc(100% + 17px);
+
+  border-radius: 3px;
+
+  background: linear-gradient(
+    90deg,
+    #c5e1f4,
+    #8dbce0
+  );
+
+  box-shadow:
+    1px 1px 1px #789fc23d,
+    inset 1px 0 0 #f5faff;
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+/* ========================================
+   ACTIVE BLUE BUBBLE
+======================================== */
+
+.na-entry-active {
+  border-color: #8cc9fb;
+
+  background: linear-gradient(
+    145deg,
+    #70b9f6 0%,
+    #559fee 37%,
+    #418fe7 100%
+  );
+
+  color: #ffffff;
+
+  box-shadow:
+    0 4px 0 #337fc8,
+    0 9px 16px #397dc927,
+    inset 0 1px 1px #ffffff70;
+}
+
+/* Selected timeline dot */
+
+.na-entry-active::before {
+  background: linear-gradient(
+    145deg,
+    #7bbefa,
+    #378ee2
+  );
+
+  border-color: #eff8ff;
+
+  outline: 1.5px solid #81b5df;
+
+  transform: scale(1.15);
+
+  box-shadow:
+    0 0 0 4px #fdfefe,
+    1px 2px 3px 4px #6897c138;
+}
+
+/* ========================================
+   ACHIEVEMENT TITLE
+======================================== */
+
+.na-entry-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  width: 100%;
+
+  padding: 17px 18px;
+
+  border: 0;
+  border-radius: 16px;
+
+  background: transparent;
+
+  color: inherit;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.na-entry-header span:first-child {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.na-entry-active .na-entry-header {
+  font-weight: 700;
+
+  /* Title to category: 4px */
+
+  padding-bottom: 4px;
+}
+
+/* Chevron */
+
+.na-chevron {
+  width: 8px;
+  height: 8px;
+
+  margin: 0 3px 4px;
+
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+
+  flex-shrink: 0;
+
+  transform: rotate(45deg);
+
+  opacity: 0.65;
+
+  transition: transform 0.3s ease;
+}
+
+.na-entry-active .na-chevron {
+  transform: rotate(225deg);
+
+  margin-top: 5px;
+  margin-bottom: 0;
+}
+
+/* ========================================
+   SMOOTH EXPANSION ANIMATION
+======================================== */
+
+.na-expand {
+  display: grid;
+
+  grid-template-rows: 0fr;
+
+  opacity: 0;
+
+  transition:
+    grid-template-rows 0.48s
+    cubic-bezier(.22, .8, .25, 1),
+    opacity 0.3s ease;
+}
+
+.na-entry-active .na-expand {
+  grid-template-rows: 1fr;
+
+  opacity: 1;
+}
+
+.na-inner {
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+.na-content {
+  padding: 0 18px 22px;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  line-height: 1.5;
+}
+
+/* ========================================
+   CATEGORY
+======================================== */
+
+.na-category {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  color: #edf6ff;
+}
+
+/* ========================================
+   ANNOUNCEMENT LINK
+======================================== */
+
+.na-announcement-list {
+  margin: 4px 0 0;
+
+  padding: 0 0 0 17px;
+
+  list-style: disc outside;
+
+  font-size: 13px;
+  line-height: 1.5;
+
+  color: #ffffff;
+}
+
+.na-announcement-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.na-announcement-list a {
+  color: #ffffff;
+
+  text-decoration: underline;
+
+  text-underline-offset: 3px;
+
+  transition: opacity 0.2s ease;
+}
+
+.na-announcement-list a:hover {
+  opacity: 0.75;
+}
+
+.na-link-placeholder {
+  color: #eaf4ff;
+
+  text-decoration: underline;
+
+  text-underline-offset: 3px;
+}
+
+/* ========================================
+   KEY ACHIEVEMENTS SPACING
+   APPLIES TO ALL ACHIEVEMENTS
+======================================== */
+
+.na-key-section {
+  /* Space before Key Achievements */
+
+  margin: 18px 0 0;
+}
+
+.na-key-title {
+  /* Only 4px before first bullet */
+
+  margin: 0 0 4px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  line-height: 1.5;
+
+  color: #ffffff;
+}
+
+.na-points {
+  /* No extra spacing between bullets */
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+
+  margin: 0;
+  padding: 0 0 0 17px;
+
+  list-style: disc outside;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  color: #ffffff;
+}
+
+.na-points li {
+  margin: 0;
+
+  padding: 0;
+
+  line-height: 1.5;
+}
+
+/* No additional margin between list items */
+
+.na-points li + li {
+  margin-top: 0;
+}
+
+/* ========================================
+   TEMPORARY EMPTY CONTENT
+======================================== */
+
+.na-pending {
+  margin: 18px 0 0;
+
+  font-size: 13px;
+
+  color: #e8f3ff;
+}
+
+.na-empty {
+  padding: 28px 16px;
+
+  border-radius: 17px;
+
+  background: #f0f4f9;
+
+  color: #8194aa;
+
+  font-size: 14px;
+
+  text-align: center;
+
+  box-shadow:
+    0 3px 0 #d7dfeb,
+    0 5px 9px #3c628b0d;
+}
+
+/* ========================================
+   2027 FUTURE ACHIEVEMENTS
+======================================== */
+
+.na-future {
+  padding: 28px 16px 32px;
+
+  border: 1px solid #ffffff;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    145deg,
+    #f5f8fc,
+    #e8eff8
+  );
+
+  box-shadow:
+    0 3px 0 #c9d8e7,
+    0 6px 10px #43668d10;
+
+  text-align: center;
+}
+
+.na-future-star {
+  display: inline-block;
+
+  font-size: 45px;
+
+  color: #ecc760;
+
+  text-shadow:
+    0 3px 0 #d3ae4e,
+    0 6px 8px #d1b66b25;
+
+  animation:
+    na-star-float 3s ease-in-out infinite;
+}
+
+@keyframes na-star-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.na-future h3 {
+  margin: 12px 0 5px;
+
+  font-size: 19px;
+  font-weight: 700;
+
+  color: #3e6ba6;
+}
+
+.na-future p {
+  margin: 0;
+
+  font-size: 13px;
+
+  color: #8294ab;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+.na-section button:focus-visible,
+.na-section a:focus-visible {
+  outline: 2px solid #295cb0;
+
+  outline-offset: 4px;
+}
+
+/* ========================================
+   RESPONSIVE MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .na-section {
+    padding: 32px 12px 45px;
+  }
+
+  .na-heading {
+    font-size: 32px;
+
+    margin-bottom: 22px;
+  }
+
+  .na-shell {
+    border-radius: 28px;
+
+    padding: 7px;
+  }
+
+  .na-panel {
+    border-radius: 21px;
+
+    padding: 24px 17px 27px;
+  }
+
+  .na-subheading {
+    font-size: 22px;
+  }
+
+  .na-counter {
+    max-width: 225px;
+
+    height: 73px;
+  }
+
+  .na-digit {
+    font-size: 56px;
+
+    line-height: 73px;
+  }
+
+  .na-years {
+    gap: 10px 8px;
+  }
+
+  .na-year {
+    padding: 9px 4px;
+
+    font-size: 18px;
+  }
+
+  .na-timeline {
+    padding-left: 26px;
+  }
+
+  .na-entry-header {
+    font-size: 13px;
+
+    padding: 14px;
+  }
+
+  .na-entry::before {
+    left: -23px;
+
+    top: 16px;
+  }
+
+  .na-entry:not(:last-child)::after {
+    left: -18.5px;
+
+    top: 22px;
+  }
+
+  .na-content {
+    padding: 0 14px 18px;
+  }
+
+  .na-category,
+  .na-key-title,
+  .na-points,
+  .na-announcement-list {
+    font-size: 12px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .na-section *,
+  .na-section *::before,
+  .na-section *::after {
+    animation: none !important;
+
+    transition: none !important;
+  }
+
+  .na-digit-old {
+    display: none;
+  }
+
+  .na-digit-new {
+    transform: none;
+  }
+}
+/* ========================================
+   ACHIEVEMENT CERTIFICATE PHOTO
+======================================== */
+
+.na-certificate {
+  width: 100%;
+
+  margin-top: 16px;
+  margin-bottom: 4px;
+}
+
+.na-certificate-image {
+  display: block;
+
+  width: 55%;
+  max-width: 380px;
+  height: auto;
+
+  border-radius: 8px;
+  border: 1px solid #ffffff80;
+
+  box-shadow:
+    0 4px 12px #183c7020;
+
+  object-fit: contain;
+
+  cursor: default;
+}
+
+@media (max-width: 600px) {
+  .na-certificate-image {
+    width: 100%;
+    max-width: 320px;
+  }
+}

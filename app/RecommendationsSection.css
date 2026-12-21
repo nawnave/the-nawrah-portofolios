@@ -1,0 +1,758 @@
+
+/* ========================================
+   RECOMMENDATIONS SECTION
+======================================== */
+
+.nr-section {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  overflow: hidden;
+
+  padding: 45px 30px 70px;
+
+  box-sizing: border-box;
+
+  font-family:
+    "Google Sans", Arial, sans-serif;
+
+  background: linear-gradient(
+  to bottom,
+  #c5deed 0px,
+  #d3e6f2 65px,
+  #e4eff7 140px
+);
+}
+
+.nr-section * {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   CONTENT CONTAINER
+======================================== */
+
+.nr-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1040px;
+
+  margin: 0 auto;
+}
+
+/* ========================================
+   SECTION HEADING
+======================================== */
+
+.nr-heading {
+  margin: 0 0 12px;
+
+  font-size: clamp(29px, 3.8vw, 48px);
+  font-weight: 600;
+
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+
+  text-align: center;
+
+  color: #526c8a;
+}
+
+.nr-heading span {
+  display: block;
+
+  font-weight: 700;
+
+  color: #344fa7;
+}
+
+.nr-preview-label {
+  margin: 0 0 30px;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  text-align: center;
+
+  color: #7089a4;
+}
+
+/* ========================================
+   REVIEW LAYOUT
+======================================== */
+
+.nr-reviews {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  width: 100%;
+
+  margin: 0 auto;
+}
+
+.nr-row {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  align-items: center;
+
+  gap: 25px;
+
+  /* Scroll controlled values */
+
+  opacity: var(--nr-opacity, 1);
+
+  filter:
+    blur(var(--nr-blur, 0px));
+
+  transition:
+    opacity 0.35s ease,
+    filter 0.35s ease;
+}
+
+/* ========================================
+   ROUND REVIEW BUBBLE
+======================================== */
+
+.nr-card {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 15px 23px 17px;
+
+  border: 1px solid #ffffff;
+  border-radius: 35px;
+
+  background: #ffffff;
+
+  color: #3e5775;
+
+  box-shadow:
+    0 3px 0 #c5d6e6,
+    0 7px 16px #466b9318,
+    inset 0 1px 1px #ffffff;
+}
+
+/* ========================================
+   WHITE REVIEW
+======================================== */
+
+.nr-card-white {
+  background: #ffffff;
+
+  color: #3e5775;
+}
+
+/* ========================================
+   BLUE REVIEW
+======================================== */
+
+.nr-card-blue {
+  background: #397abb;
+
+  color: #ffffff;
+
+  border-color: #91bde7;
+
+  box-shadow:
+    0 3px 0 #2c69a5,
+    0 7px 16px #467faf25,
+    inset 0 1px 1px #ffffff50;
+}
+
+/* ========================================
+   PROFILE INSIDE BUBBLE
+======================================== */
+
+.nr-profile {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.nr-avatar {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  background: #d4e4f4;
+
+  color: #7a9cbd;
+
+  box-shadow:
+    0 2px 5px #496a9822;
+}
+
+.nr-avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+.nr-avatar svg {
+  width: 60%;
+  height: 60%;
+}
+
+.nr-identity {
+  flex: 1;
+
+  min-width: 0;
+}
+
+/* ========================================
+   NAME AND PROFESSIONAL TITLE
+======================================== */
+
+.nr-name {
+  margin: 0;
+
+  font-family: inherit;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  line-height: 1.35;
+
+  overflow-wrap: anywhere;
+}
+
+.nr-title {
+  margin: 2px 0 0;
+
+  font-size: 11px;
+  font-weight: 400;
+
+  line-height: 1.4;
+
+  color: #6e829a;
+
+  overflow-wrap: anywhere;
+}
+
+.nr-card-blue .nr-title {
+  color: #f0f7ff;
+}
+
+/* ========================================
+   REVIEW TEXT
+======================================== */
+
+.nr-quote {
+  margin: 8px 0 0;
+
+  font-size: 13px;
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  color: inherit;
+
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   BACKGROUND LAYER
+======================================== */
+
+.nr-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    black 120px
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    black 120px
+  );
+}
+
+/* ========================================
+   SOFT BLURRED LIGHTS
+
+   Solid colors only.
+   No CSS gradients.
+======================================== */
+
+.nr-glow {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(65px);
+}
+
+.nr-glow-one {
+  width: 430px;
+  height: 350px;
+
+  top: 5%;
+  left: -130px;
+
+  background: #82c1ee;
+
+  opacity: 0.55;
+}
+
+.nr-glow-two {
+  width: 440px;
+  height: 400px;
+
+  top: 20%;
+  right: -120px;
+
+  background: #aaa8e7;
+
+  opacity: 0.38;
+}
+
+.nr-glow-three {
+  width: 350px;
+  height: 280px;
+
+  bottom: 10%;
+  left: 22%;
+
+  background: #a8d7f5;
+
+  opacity: 0.4;
+}
+
+.nr-glow-white {
+  width: 130%;
+  height: 220px;
+
+  left: -15%;
+  bottom: -150px;
+
+  background: #ffffff;
+
+  opacity: 1;
+
+  filter: blur(45px);
+}
+
+/* ========================================
+   BACKGROUND ORBIT LINES
+======================================== */
+
+.nr-ring {
+  position: absolute;
+
+  left: 50%;
+  top: 48%;
+
+  aspect-ratio: 1;
+
+  border: 1px solid #ffffff90;
+  border-radius: 50%;
+
+  transform:
+    translate(-50%, -50%);
+}
+
+.nr-ring-one {
+  width: min(100%, 1100px);
+}
+
+.nr-ring-two {
+  width: min(80%, 850px);
+}
+
+.nr-ring-three {
+  width: min(60%, 650px);
+
+  border-color: #ffffff65;
+}
+
+/* ========================================
+   TRANSLUCENT GLASS ICONS
+======================================== */
+
+.nr-glass {
+  position: absolute;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #ffffffc0;
+  border-radius: 25px;
+
+  background: #ffffff65;
+
+  color: #739bc3;
+
+  box-shadow:
+    0 8px 20px #6284b125,
+    inset 0 2px 2px #ffffffb0;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.nr-glass svg {
+  width: 50%;
+  height: 50%;
+}
+
+/* Message icon */
+
+.nr-glass-message {
+  width: 83px;
+  height: 83px;
+
+  top: 8%;
+  left: 5%;
+
+  transform: rotate(-18deg);
+
+  filter: blur(1.5px);
+
+  opacity: 0.8;
+}
+
+/* Phone icon */
+
+.nr-glass-phone {
+  width: 90px;
+  height: 90px;
+
+  top: 24%;
+  right: 3%;
+
+  transform: rotate(16deg);
+
+  filter: blur(2.5px);
+
+  opacity: 0.7;
+}
+
+/* Mail icon */
+
+.nr-glass-mail {
+  width: 103px;
+  height: 103px;
+
+  right: 8%;
+  bottom: 7%;
+
+  transform: rotate(19deg);
+
+  filter: blur(3px);
+
+  opacity: 0.75;
+}
+
+/* Typing icon */
+
+.nr-glass-typing {
+  width: 67px;
+  height: 67px;
+
+  left: 44%;
+  top: 48%;
+
+  transform: rotate(-13deg);
+
+  filter: blur(2px);
+
+  opacity: 0.65;
+}
+
+/* ========================================
+   GLASS CIRCLES
+======================================== */
+
+.nr-orb {
+  position: absolute;
+
+  border: 1px solid #ffffffb0;
+  border-radius: 50%;
+
+  background: #ffffff60;
+
+  box-shadow:
+    0 4px 10px #7399be1f,
+    inset 0 2px 3px #ffffffa0;
+}
+
+.nr-orb-one {
+  width: 22px;
+  height: 22px;
+
+  left: 17%;
+  top: 10%;
+
+  filter: blur(1px);
+}
+
+.nr-orb-two {
+  width: 40px;
+  height: 40px;
+
+  right: 13%;
+  top: 9%;
+
+  filter: blur(2px);
+}
+
+.nr-orb-three {
+  width: 65px;
+  height: 65px;
+
+  left: 2%;
+  top: 45%;
+
+  filter: blur(3px);
+}
+
+.nr-orb-four {
+  width: 28px;
+  height: 28px;
+
+  right: 4%;
+  top: 60%;
+
+  filter: blur(1px);
+}
+
+.nr-orb-five {
+  width: 49px;
+  height: 49px;
+
+  left: 9%;
+  bottom: 9%;
+
+  filter: blur(2px);
+}
+
+.nr-orb-six {
+  width: 25px;
+  height: 25px;
+
+  left: 50%;
+  bottom: 5%;
+
+  filter: blur(1px);
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  .nr-section {
+    padding: 35px 20px 50px;
+  }
+
+  .nr-row {
+    gap: 15px;
+  }
+
+  .nr-card {
+    padding: 13px 16px 15px;
+
+    border-radius: 29px;
+  }
+
+  .nr-avatar {
+    width: 31px;
+    height: 31px;
+  }
+
+  .nr-profile {
+    gap: 8px;
+  }
+
+  .nr-name {
+    font-size: 13px;
+  }
+
+  .nr-title {
+    font-size: 10px;
+  }
+
+  .nr-quote {
+    font-size: 12px;
+  }
+
+  .nr-glass-message {
+    width: 60px;
+    height: 60px;
+  }
+
+  .nr-glass-phone {
+    width: 65px;
+    height: 65px;
+  }
+
+  .nr-glass-mail {
+    width: 75px;
+    height: 75px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 480px) {
+  .nr-section {
+    padding: 30px 14px 45px;
+  }
+
+  .nr-heading {
+    font-size: 28px;
+  }
+
+  .nr-preview-label {
+    margin-bottom: 24px;
+  }
+
+  .nr-row {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+  }
+
+  .nr-reviews {
+    gap: 10px;
+  }
+
+  .nr-card {
+    width: 88%;
+
+    padding: 12px 16px 14px;
+
+    border-radius: 27px;
+  }
+
+  .nr-card-blue {
+    align-self: flex-end;
+  }
+
+  .nr-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nr-name {
+    font-size: 12px;
+  }
+
+  .nr-title {
+    font-size: 10px;
+  }
+
+  .nr-quote {
+    font-size: 12px;
+  }
+
+  .nr-glow-one,
+  .nr-glow-two {
+    width: 240px;
+    height: 280px;
+
+    filter: blur(45px);
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .nr-row {
+    opacity: 1 !important;
+
+    filter: none !important;
+
+    transition: none !important;
+  }
+}
+
+@media print {
+  .nr-row {
+    opacity: 1 !important;
+
+    filter: none !important;
+  }
+
+  .nr-background {
+    display: none;
+  }
+}
+/* SEAMLESS BACKGROUND TRANSITION */
+
+.nr-section {
+  overflow: visible;
+  z-index: 1;
+
+  background: linear-gradient(
+    to bottom,
+    #c6e0f2 0px,
+    #d3e6f2 90px,
+    #e4eff7 180px
+  );
+}
+
+.nr-background {
+  top: -120px;
+
+  overflow: hidden;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    black 165px
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    black 165px
+  );
+}
+
+.nr-ring {
+  top: calc(48% - 70px);
+}

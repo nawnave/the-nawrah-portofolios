@@ -1,0 +1,641 @@
+
+/* ========================================
+   REDUCE GAP FROM RECOMMENDATIONS
+======================================== */
+
+.nr-section {
+  padding-bottom: 12px !important;
+  margin-bottom: 0 !important;
+}
+
+.nr-section .nr-background::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 30px;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #edf5ff
+  );
+
+  pointer-events: none;
+}
+
+/* ========================================
+   CLOSING SECTION
+======================================== */
+
+.cl-section {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 0;
+
+  margin: 0;
+
+  padding: 18px 20px 0;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  font-family:
+    "Google Sans", Arial, sans-serif;
+
+  background: linear-gradient(
+    180deg,
+    #edf5ff 0%,
+    #dceaff 15%,
+    #b6d4fa 34%,
+    #77b1f8 54%,
+    #3889ef 76%,
+    #1260e8 100%
+  );
+}
+
+.cl-section * {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   BACKGROUND LAYER
+======================================== */
+
+.cl-background {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+/* ========================================
+   WHITE CURVED BACKDROP
+======================================== */
+
+.cl-beam {
+  position: absolute;
+
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* ========================================
+   MATTE GRAIN TEXTURE
+======================================== */
+
+.cl-grain {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0.22;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.85'/%3E%3C/svg%3E");
+
+  background-repeat: repeat;
+
+  background-size: 180px 180px;
+
+  mix-blend-mode: soft-light;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 22%
+  );
+
+  pointer-events: none;
+}
+
+/* ========================================
+   BLUE BLURRED STARS
+======================================== */
+
+.cl-star {
+  position: absolute;
+
+  pointer-events: none;
+}
+
+.cl-star-left {
+  width: clamp(90px, 13vw, 180px);
+
+  left: -3%;
+
+  bottom: 13%;
+
+  transform: rotate(-18deg);
+
+  filter: blur(4px);
+
+  opacity: 0.85;
+}
+
+.cl-star-right {
+  width: clamp(75px, 10vw, 145px);
+
+  right: -2%;
+
+  top: 29%;
+
+  transform: rotate(19deg);
+
+  filter: blur(3px);
+
+  opacity: 0.9;
+}
+
+/* ========================================
+   HEADLINE
+======================================== */
+
+.cl-content {
+  position: relative;
+
+  z-index: 3;
+
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+.cl-heading {
+  margin: 0;
+
+  font-family:
+    "Google Sans", Arial, sans-serif;
+
+  font-size: clamp(28px, 3.4vw, 48px);
+
+  font-weight: 700;
+
+  line-height: 1.1;
+
+  letter-spacing: -0.045em;
+
+  color: #10265e;
+
+  text-shadow: none;
+}
+
+.cl-heading span {
+  display: block;
+}
+
+.cl-heading strong {
+  color: #064aef;
+
+  font-weight: 700;
+}
+
+/* ========================================
+   COMPACT PHONE STAGE
+======================================== */
+
+.cl-stage {
+  position: relative;
+
+  width: 100%;
+  max-width: 1000px;
+
+  height: clamp(180px, 20vw, 235px);
+
+  margin: 18px auto 0;
+
+  --cl-app-size: 62px;
+  --cl-app-gap: 19px;
+
+  --cl-step: calc(
+    var(--cl-app-size) + var(--cl-app-gap)
+  );
+
+  --cl-phone-top: 91px;
+}
+
+/* ========================================
+   SUBTLE BLUE LIGHT
+
+   No excessive white glow.
+======================================== */
+
+.cl-phone-light {
+  position: absolute;
+
+  z-index: 1;
+
+  left: 50%;
+
+  top: calc(var(--cl-phone-top) - 9px);
+
+  width: min(48%, 420px);
+
+  height: 26px;
+
+  background: #539bf1;
+
+  border-radius: 50%;
+
+  opacity: 0.3;
+
+  filter: blur(12px);
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+}
+
+/* ========================================
+   HALF VISIBLE PHONE
+======================================== */
+
+.cl-phone {
+  position: absolute;
+
+  z-index: 2;
+
+  left: 50%;
+
+  top: var(--cl-phone-top);
+
+  width: min(94%, 880px);
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+}
+
+.cl-phone-svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  filter: drop-shadow(
+    0 -3px 5px #437dcb30
+  );
+}
+
+/* ========================================
+   CONTACT APPLICATIONS
+
+   Positioned closer to the phone.
+======================================== */
+
+.cl-contacts {
+  position: absolute;
+
+  z-index: 4;
+
+  top: 9px;
+  left: 50%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--cl-app-gap);
+
+  width: max-content;
+
+  transform: translateX(-50%);
+}
+
+/* ========================================
+   APPLICATION POSITION
+======================================== */
+
+.cl-app-slot {
+  position: relative;
+
+  flex-shrink: 0;
+
+  transform:
+    translateY(var(--cl-offset, 0px))
+    rotate(var(--cl-angle, 0deg));
+}
+
+/* LINKEDIN */
+
+.cl-app-slot:nth-child(1) {
+  --cl-angle: -11deg;
+
+  --cl-offset: 8px;
+
+  --cl-from-x: calc(var(--cl-step) * 1.5);
+
+  --cl-delay: 0ms;
+}
+
+/* INSTAGRAM */
+
+.cl-app-slot:nth-child(2) {
+  --cl-angle: -5deg;
+
+  --cl-offset: 0px;
+
+  --cl-from-x: calc(var(--cl-step) * 0.5);
+
+  --cl-delay: 70ms;
+}
+
+/* WHATSAPP */
+
+.cl-app-slot:nth-child(3) {
+  --cl-angle: 5deg;
+
+  --cl-offset: 0px;
+
+  --cl-from-x: calc(var(--cl-step) * -0.5);
+
+  --cl-delay: 140ms;
+}
+
+/* EMAIL */
+
+.cl-app-slot:nth-child(4) {
+  --cl-angle: 11deg;
+
+  --cl-offset: 8px;
+
+  --cl-from-x: calc(var(--cl-step) * -1.5);
+
+  --cl-delay: 210ms;
+}
+
+/* ========================================
+   WHITE APP ICON TILES
+======================================== */
+
+.cl-app {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: var(--cl-app-size);
+
+  height: var(--cl-app-size);
+
+  padding: 13px;
+
+  border: 1.5px solid #ffffff;
+
+  border-radius: 19px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 3px 0 #c0d6f2,
+    0 7px 10px #286dc33d,
+    0 12px 18px #6b9fe32a,
+    inset 0 -3px 5px #dbe7f5;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cl-app svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+/* ========================================
+   HOVER AND CLICK
+======================================== */
+
+.cl-app:hover {
+  transform:
+    translateY(-4px)
+    scale(1.04);
+
+  box-shadow:
+    0 4px 0 #c0d6f2,
+    0 12px 18px #286dc34d,
+    inset 0 -3px 5px #dbe7f5;
+}
+
+.cl-app:active {
+  transform:
+    translateY(2px)
+    scale(0.97);
+
+  box-shadow:
+    0 1px 0 #b8cdef,
+    0 3px 5px #286dc32a;
+}
+
+.cl-app:focus-visible {
+  outline: 3px solid #344fa7;
+
+  outline-offset: 5px;
+}
+
+/* ========================================
+   APP EMERGING ANIMATION
+======================================== */
+
+.cl-waiting .cl-app-slot {
+  opacity: 0;
+}
+
+.cl-entered .cl-app-slot {
+  animation:
+    cl-app-emerge 0.95s
+    cubic-bezier(.18, .8, .25, 1)
+    var(--cl-delay, 0ms)
+    both;
+}
+
+@keyframes cl-app-emerge {
+  0% {
+    opacity: 0;
+
+    transform:
+      translate(
+        var(--cl-from-x, 0px),
+        calc(var(--cl-phone-top) - 18px)
+      )
+      rotate(0deg)
+      scale(0.42);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translateY(var(--cl-offset, 0px))
+      rotate(var(--cl-angle, 0deg))
+      scale(1);
+  }
+}
+
+/* KEEP KEYBOARD NAVIGATION VISIBLE */
+
+.cl-contacts:focus-within .cl-app-slot {
+  opacity: 1;
+
+  animation: none;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+  .cl-section {
+    padding: 16px 18px 0;
+  }
+
+  .cl-heading {
+    font-size: clamp(27px, 4.5vw, 39px);
+  }
+
+  .cl-stage {
+    height: 190px;
+
+    margin-top: 14px;
+
+    --cl-app-size: 56px;
+    --cl-app-gap: 17px;
+    --cl-phone-top: 85px;
+  }
+
+  .cl-app {
+    padding: 11px;
+
+    border-radius: 17px;
+  }
+
+  .cl-phone {
+    width: min(100%, 760px);
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+  .nr-section {
+    padding-bottom: 10px !important;
+  }
+
+  .cl-section {
+    padding: 14px 12px 0;
+  }
+
+  .cl-heading {
+    font-size: clamp(23px, 6.1vw, 33px);
+
+    line-height: 1.13;
+
+    letter-spacing: -0.04em;
+  }
+
+  .cl-stage {
+    height: 150px;
+
+    margin-top: 13px;
+
+    --cl-app-size: clamp(39px, 11vw, 47px);
+    --cl-app-gap: 11px;
+    --cl-phone-top: 72px;
+  }
+
+  .cl-app {
+    padding: 9px;
+
+    border-radius: 14px;
+
+    box-shadow:
+      0 3px 0 #c0d6f2,
+      0 6px 9px #286dc335,
+      inset 0 -2px 4px #dbe7f5;
+  }
+
+  .cl-phone {
+    width: 125%;
+
+    max-width: 620px;
+  }
+
+  .cl-app-slot:nth-child(1),
+  .cl-app-slot:nth-child(4) {
+    --cl-offset: 5px;
+  }
+
+  .cl-phone-light {
+    width: 65%;
+
+    opacity: 0.24;
+
+    filter: blur(9px);
+  }
+
+  .cl-star-left {
+    width: 95px;
+
+    left: -27px;
+
+    bottom: 15%;
+
+    filter: blur(3px);
+  }
+
+  .cl-star-right {
+    width: 78px;
+
+    right: -23px;
+
+    top: 34%;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-section *,
+  .cl-section *::before,
+  .cl-section *::after {
+    animation: none !important;
+
+    transition: none !important;
+  }
+
+  .cl-app-slot {
+    opacity: 1 !important;
+  }
+}
