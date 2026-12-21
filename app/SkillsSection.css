@@ -1,0 +1,711 @@
+
+/* ========================================
+   HARD SKILLS — MAIN BACKGROUND
+======================================== */
+
+main.naw-site .naw-skills-section {
+  position: relative;
+
+  width: 100%;
+
+  padding: 45px 0 65px;
+
+  overflow: hidden;
+
+  font-family:
+    "Google Sans",
+    Arial,
+    sans-serif;
+
+  /* White to ocean blue */
+
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #f0f9fd 15%,
+    #d5edf8 35%,
+    #b5dff1 65%,
+    #83c5e5 100%
+  ) !important;
+}
+
+/* ========================================
+   SECTION TITLE
+======================================== */
+
+.ns-title {
+  margin: 0 0 28px;
+
+  font-family:
+    "Google Sans",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(32px, 4.3vw, 56px);
+
+  font-weight: 700;
+
+  letter-spacing: -0.045em;
+
+  text-align: center;
+
+  color: #344fa7;
+}
+
+/* ========================================
+   MARQUEE WITH FADED EDGES
+======================================== */
+
+.ns-marquee {
+  width: 100%;
+
+  overflow: hidden;
+
+  padding: 9px 0 13px;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+.ns-track {
+  display: flex;
+
+  width: max-content;
+
+  animation:
+    ns-marquee-scroll 72s
+    linear infinite;
+
+  will-change: transform;
+}
+
+.ns-reverse {
+  animation-direction: reverse;
+
+  animation-duration: 82s;
+}
+
+.ns-group {
+  display: flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 14px;
+
+  padding-right: 14px;
+}
+
+/* Continuous seamless movement */
+
+@keyframes ns-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause when hovered */
+
+.ns-marquee:hover .ns-track {
+  animation-play-state: paused;
+}
+
+/* ========================================
+   PASTEL 3D SKILL TAGS
+======================================== */
+
+.ns-skill {
+  display: flex;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 12px;
+
+  padding: 14px 22px;
+
+  border: 1px solid #ffffffb0;
+
+  border-radius: 16px;
+
+  background: linear-gradient(
+    165deg,
+    var(--skill-light),
+    var(--skill-dark)
+  );
+
+  color: var(--skill-ink);
+
+  font-family:
+    "Google Sans",
+    Arial,
+    sans-serif;
+
+  font-size: clamp(17px, 1.8vw, 25px);
+
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  /* Subtle embossed effect */
+
+  box-shadow:
+    inset 0 1px 2px #ffffffbf,
+    inset 0 -2px 3px #0000000b,
+    0 3px 6px #32577526;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ns-skill:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    inset 0 1px 2px #ffffffbf,
+    0 6px 9px #32577530;
+}
+
+/* Outline icons */
+
+.ns-skill svg {
+  width: 27px;
+  height: 27px;
+
+  flex-shrink: 0;
+
+  color: inherit;
+}
+
+/* ========================================
+   PASTEL COLOR PALETTE
+======================================== */
+
+.ns-blue {
+  --skill-light: #e2f4ff;
+  --skill-dark: #b9e0fa;
+  --skill-ink: #2476bc;
+}
+
+.ns-lime {
+  --skill-light: #f0facd;
+  --skill-dark: #d8ef9c;
+  --skill-ink: #56891c;
+}
+
+.ns-mint {
+  --skill-light: #d9fff0;
+  --skill-dark: #afead7;
+  --skill-ink: #168c72;
+}
+
+.ns-yellow {
+  --skill-light: #fff6cc;
+  --skill-dark: #ffe39a;
+  --skill-ink: #b97b16;
+}
+
+.ns-purple {
+  --skill-light: #f4e7ff;
+  --skill-dark: #e1c7fa;
+  --skill-ink: #8946bf;
+}
+
+.ns-pink {
+  --skill-light: #ffe8e6;
+  --skill-dark: #ffc9c4;
+  --skill-ink: #c65b57;
+}
+
+.ns-peach {
+  --skill-light: #fff0e5;
+  --skill-dark: #ffceb3;
+  --skill-ink: #c87537;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 760px) {
+
+  main.naw-site .naw-skills-section {
+    padding: 35px 0 50px;
+  }
+
+  .ns-title {
+    font-size: 38px;
+    margin-bottom: 20px;
+  }
+
+  .ns-skill {
+    padding: 11px 16px;
+
+    font-size: 17px;
+
+    border-radius: 12px;
+
+    gap: 9px;
+  }
+
+  .ns-skill svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .ns-group {
+    gap: 10px;
+
+    padding-right: 10px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ns-track {
+    animation: none;
+    width: 100%;
+  }
+
+  .ns-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .ns-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 20px;
+  }
+
+  .ns-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .ns-skill {
+    max-width: 100%;
+    white-space: normal;
+    transition: none;
+  }
+}
+
+/* ========================================
+   HARD SKILLS — COMPACT SIZE
+======================================== */
+
+/* Smaller heading and tighter spacing */
+
+main.naw-site .naw-skills-section {
+  padding: 25px 0 35px;
+}
+
+.ns-title {
+  font-size: clamp(28px, 3vw, 40px);
+  margin-bottom: 18px;
+}
+
+/* Compact skill boxes */
+
+.ns-skill {
+  padding: 7px 12px;
+
+  font-size: clamp(13px, 1.2vw, 17px);
+
+  font-weight: 500;
+
+  border-radius: 9px;
+
+  gap: 7px;
+
+  width: fit-content;
+
+  box-shadow:
+    inset 0 1px 2px #ffffffbf,
+    inset 0 -1px 2px #0000000b,
+    0 2px 4px #32577526;
+}
+
+/* Smaller icons */
+
+.ns-skill svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Closer horizontal spacing */
+
+.ns-group {
+  gap: 8px;
+  padding-right: 8px;
+}
+
+/* Closer vertical spacing */
+
+.ns-marquee {
+  padding: 5px 0 7px;
+}
+
+/* Maintain the scrolling speed */
+
+.ns-track {
+  animation-duration: 48s;
+}
+
+.ns-reverse {
+  animation-duration: 54s;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .ns-skill {
+    font-size: 13px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .ns-skill svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+/* Reduce gap between About Me and Hard Skills */
+
+main.naw-site .naw-profile-section {
+  padding-bottom: 20px !important;
+}
+
+/* ========================================
+   TOOLS & SOFTWARE
+======================================== */
+
+.nt-section {
+  width: 100%;
+
+  margin-top: 24px;
+
+  font-family:
+    "Google Sans",
+    Arial,
+    sans-serif;
+}
+
+/* Software heading */
+
+.nt-title {
+  margin: 0 0 18px;
+
+  font-size: clamp(28px, 3vw, 40px);
+
+  color: #344fa7;
+}
+
+/* ========================================
+   INFINITE MARQUEE
+======================================== */
+
+.nt-marquee {
+  width: 100%;
+
+  overflow: hidden;
+
+  padding: 6px 0 12px;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+.nt-track {
+  display: flex;
+
+  width: max-content;
+
+  animation:
+    nt-scroll 76s linear infinite;
+
+  will-change: transform;
+}
+
+.nt-group {
+  display: flex;
+
+  flex-shrink: 0;
+
+  align-items: flex-start;
+
+  gap: 9px;
+
+  padding-right: 9px;
+}
+
+/* Left to right */
+
+@keyframes nt-scroll {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Pause on hover */
+
+.nt-marquee:hover .nt-track {
+  animation-play-state: paused;
+}
+
+/* ========================================
+   COMPACT APP SPACING
+======================================== */
+
+.nt-app {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  flex-shrink: 0;
+
+  width: 64px;
+
+  gap: 6px;
+
+  transition: transform 0.2s ease;
+}
+
+/* Glossy app icons */
+
+.nt-tile {
+  position: relative;
+
+  display: grid;
+
+  place-items: center;
+
+  width: 59px;
+
+  height: 59px;
+
+  box-sizing: border-box;
+
+  border-radius: 13px;
+
+  border: 1px solid #ffffff80;
+
+  background: linear-gradient(
+    145deg,
+    var(--app-light),
+    var(--app-dark)
+  );
+
+  box-shadow:
+    inset 0 2px 3px #ffffff70,
+    inset 0 -1px 2px #00000012,
+    0 3px 5px #31557240;
+
+  overflow: hidden;
+}
+
+/* Subtle reflection */
+
+.nt-tile::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 2px 3px 55%;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.18),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+.nt-tile svg {
+  width: 39px;
+
+  height: 39px;
+}
+
+.nt-app:hover {
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   CAPTIONS
+======================================== */
+
+.nt-caption {
+  font-family:
+    "Google Sans",
+    Arial,
+    sans-serif;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  color: #ffffff;
+
+  white-space: nowrap;
+
+  text-align: center;
+
+  text-shadow:
+    0 1px 3px #355e8266;
+}
+
+/* ========================================
+   APPLICATION COLORS
+======================================== */
+
+.nt-blue {
+  --app-light: #65a9ff;
+  --app-dark: #1648b0;
+}
+
+.nt-green {
+  --app-light: #62c990;
+  --app-dark: #08733c;
+}
+
+.nt-orange {
+  --app-light: #ffb18e;
+  --app-dark: #be4327;
+}
+
+.nt-canva {
+  --app-light: #40dfdf;
+  --app-dark: #7550d8;
+}
+
+.nt-sheets {
+  --app-light: #50c68a;
+  --app-dark: #16854c;
+}
+
+.nt-white {
+  --app-light: #ffffff;
+  --app-dark: #d5dce3;
+}
+
+.nt-black {
+  --app-light: #535d6c;
+  --app-dark: #20252d;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 760px) {
+
+  .nt-section {
+    margin-top: 20px;
+  }
+
+  .nt-title {
+    margin-bottom: 14px;
+  }
+
+  .nt-app {
+    width: 60px;
+  }
+
+  .nt-tile {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+  }
+
+  .nt-tile svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nt-group {
+    gap: 7px;
+    padding-right: 7px;
+  }
+
+  .nt-caption {
+    font-size: 10px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .nt-track {
+    animation: none;
+    width: 100%;
+  }
+
+  .nt-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .nt-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nt-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .nt-app:hover {
+    transform: none;
+  }
+}
